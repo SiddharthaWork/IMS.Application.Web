@@ -1,0 +1,127 @@
+<div class="flex justify-between items-center mb-4">   
+  <h2 class="text-2xl font-bold mb-4">👥 Customers</h2>
+  
+</div>
+
+<div class="flex justify-between items-start mb-4">
+  <mat-form-field appearance="fill" [floatLabel]="'always'" class="w-full max-w-md">
+    <mat-label>Search customers...</mat-label>
+    <input matInput 
+           [(ngModel)]="searchTerm" 
+           (input)="applyFilter()" 
+           placeholder="Search by name, email"
+           class="bg-white">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <button mat-button style="background-color: #408dfb; color: white;" (click)="openDialog()">
+    <mat-icon>add</mat-icon>
+    Add Customer</button>
+</div>
+
+<mat-card >
+    <div class="overflow-x-auto  rounded-xl">
+      <table mat-table [dataSource]="filteredCustomers" class="w-full mat-elevation-z2 rounded-lg">
+  
+        <!-- Customer Name -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Customer Name</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2 font-medium">
+            {{ customer.FirstName }} {{ customer.LastName }}
+          </td>
+        </ng-container>
+  
+        <!-- Gender -->
+        <ng-container matColumnDef="gender">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Gender</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2 text-gray-600">
+            {{ customer.Gender }}
+          </td>
+        </ng-container>
+
+        <!-- Email -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Email</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2 text-gray-600">
+            {{ customer.Email }}
+          </td>
+        </ng-container>
+  
+        <!-- Contact Number -->
+        <ng-container matColumnDef="contact">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Contact</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2">
+            {{ customer.ContactNumber }}
+          </td>
+        </ng-container>
+  
+        <!-- Address -->
+        <ng-container matColumnDef="address">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Address</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2">
+            {{ customer.Address1 }}, {{ customer.City }}
+          </td>
+        </ng-container>
+  
+        <!-- State -->
+        <ng-container matColumnDef="state">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">State</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2">
+            {{ customer.States || '-' }}
+          </td>
+        </ng-container>
+  
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-center">Actions</th>
+          <td mat-cell *matCellDef="let customer" class="px-4 py-2">
+            <button mat-icon-button color="primary" (click)="editCustomer(customer)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="showConfirmDialog = true; customerToDelete = customer">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+  
+        <!-- Table Headers & Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background-color: #eff6ff;; 
+        " class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover:bg-gray-50 "></tr>
+  
+      </table>
+    </div>
+  </mat-card>
+
+
+  <div *ngIf="showConfirmDialog" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+      <!-- Dialog Header -->
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-xl font-semibold text-gray-800">
+          Delete Customer
+        </h2>
+      </div>
+      
+      <!-- Dialog Content -->
+      <div class="px-6 py-4">
+        <p class="text-gray-600 leading-relaxed">
+          Are you sure you want to delete "{{customerToDelete?.FirstName}} {{customerToDelete?.LastName}}"? This action cannot be undone.
+        </p>
+      </div>
+      
+      <!-- Dialog Actions -->
+      <div class="px-6 py-4 bg-gray-50 rounded-b-lg flex justify-end space-x-3">
+        <button 
+          (click)="closeConfirmDialog()" 
+          class="px-4 py-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-all duration-200 font-medium">
+          Cancel
+        </button>
+        <button 
+          (click)="confirmDelete()"
+          class="px-4 py-2 bg-red-600 text-white hover:bg-red-700 rounded-md transition-all duration-200 font-medium shadow-sm hover:shadow-md">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>

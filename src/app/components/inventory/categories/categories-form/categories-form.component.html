@@ -1,0 +1,29 @@
+<h2 mat-dialog-title class="text-2xl font-semibold text-gray-800 flex items-center gap-2 bg-gradient-to-r from-blue-50 to-white p-4 rounded-t-lg">
+    <span class="material-icons">category</span> Add New Category
+</h2>
+
+<mat-dialog-content class="bg-gray-50 p-6 max-h-[70vh] overflow-y-auto pt-10">
+  <form [formGroup]="categoryForm" class="grid gap-8">
+    <div>
+      <mat-form-field class="w-full" floatLabel="always" appearance="fill">
+        <mat-label class="text-gray-600">Category Name</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error *ngIf="categoryForm.get('name')?.hasError('required')" class="text-red-500 text-sm">
+          Category name is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4 bg-gray-50 rounded-b-lg">
+  <button mat-stroked-button (click)="close()" class="px-4 py-2 text-gray-600 border-gray-300 hover:bg-gray-100 transition-colors duration-200">
+    Cancel
+  </button>
+  <button mat-raised-button
+    (click)="save()"
+    style="background-color: #408dfb; color: white;"
+    class="px-4 py-2 hover:bg-blue-700 transition-colors duration-200">
+    Save
+  </button>
+</mat-dialog-actions>

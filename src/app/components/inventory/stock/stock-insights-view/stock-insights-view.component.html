@@ -1,0 +1,80 @@
+<div class="stock-insights-dialog">
+  <h2 mat-dialog-title class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+    <mat-icon class="mr-3 text-blue-600">analytics</mat-icon>
+    AI Stock Insights
+  </h2>
+  
+  <mat-dialog-content class="max-h-[80vh] overflow-y-auto">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex flex-col items-center justify-center py-12">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="mt-4 text-gray-600">Analyzing stock data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+      <div class="flex items-center">
+        <mat-icon class="text-red-500 mr-2">error</mat-icon>
+        <span class="text-red-700">{{ error }}</span>
+      </div>
+
+    </div>
+
+    <!-- Insights Content -->
+    <div *ngIf="insights && !loading" class="space-y-6">
+      
+      <!-- Restock Products -->
+      <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-red-600 mr-2">warning</mat-icon>
+          <h3 class="text-lg font-semibold text-red-800">Products Needing Restock</h3>
+        </div>
+        <div class="text-red-700 whitespace-pre-line" [innerHTML]="insights.RestockProducts"></div>
+      </div>
+
+      <!-- Near Expiry Products -->
+      <div class="bg-orange-50 border-l-4 border-orange-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-orange-600 mr-2">schedule</mat-icon>
+          <h3 class="text-lg font-semibold text-orange-800">Products Near Expiry</h3>
+        </div>
+        <div class="text-orange-700 whitespace-pre-line" [innerHTML]="insights.NearExpiryProducts"></div>
+      </div>
+
+      <!-- Top Revenue Products -->
+      <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-green-600 mr-2">trending_up</mat-icon>
+          <h3 class="text-lg font-semibold text-green-800">Top Revenue Generators</h3>
+        </div>
+        <div class="text-green-700 whitespace-pre-line" [innerHTML]="insights.TopRevenueProducts"></div>
+      </div>
+
+      <!-- Non-Selling Products -->
+      <div class="bg-gray-50 border-l-4 border-gray-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-gray-600 mr-2">trending_down</mat-icon>
+          <h3 class="text-lg font-semibold text-gray-800">Non-Selling Products</h3>
+        </div>
+        <div class="text-gray-700 whitespace-pre-line" [innerHTML]="insights.NonSellingProducts"></div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-blue-600 mr-2">lightbulb</mat-icon>
+          <h3 class="text-lg font-semibold text-blue-800">AI Recommendations</h3>
+        </div>
+        <div class="text-blue-700 whitespace-pre-line" [innerHTML]="insights.Recommendations"></div>
+      </div>
+
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="mt-6 border-t pt-4">
+    <button mat-button (click)="onClose()" class="text-gray-600">
+      <mat-icon class="mr-1">close</mat-icon>
+      Close
+    </button>
+  </mat-dialog-actions>
+</div>

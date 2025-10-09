@@ -1,0 +1,22 @@
+<div class="p-6">
+  <!-- Header with Insights Button -->
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">📊 Profit & Loss Reports</h2>
+    <div class="flex items-center gap-2 w-fit min-w-[200px]">
+    <button mat-raised-button 
+            style="background-color: #10b981; color: white;" 
+            (click)="onGetProfitLossInsightsClick()" 
+            [disabled]="isLoading"
+            class="flex items-center gap-2 w-full">
+            <span *ngIf="isLoading" class="flex items-center">
+                <mat-spinner *ngIf="isLoading" diameter="16" class="mr-1"></mat-spinner>
+                Loading...
+              </span>
+      <mat-icon *ngIf="!isLoading">lightbulb</mat-icon>
+      <span *ngIf="!isLoading">AI Profit & Loss Insights</span>
+    </button>
+    </div>
+  </div>
+
+  <app-pl-table></app-pl-table>
+</div>

@@ -1,0 +1,101 @@
+<mat-sidenav-container class="h-screen fixed top-0 left-0 z-50 transition-all duration-200 rounded-tr-3xl" [class]="isCollapsed ? 'w-16' : 'w-60'">
+
+  
+  <mat-sidenav 
+  #sidenav 
+  mode="side" 
+  opened="true"
+  [ngClass]="isCollapsed 
+    ? 'w-16 border-r border-slate-700' 
+    : 'w-60 border-r border-slate-700'"
+  class="transition-all duration-300 relative ">
+  
+
+
+  <div class="px-4 ">
+    <div class="mb-6">
+      <div routerLink="/" [class]="isCollapsed ? 'flex h-16 items-center space-x-4 bg-[#030712] w-fit rounded-tr-3xl transition-all duration-200 cursor-pointer' : 'flex h-16 pl-2 items-center space-x-4 bg-[#030712] w-fit rounded-tr-3xl transition-all duration-200 cursor-pointer'">
+       
+        <div class="flex items-center w-fit gap-2">
+                <img src="../assets/cart.svg" alt="cart" class=" w-6 h-6">
+                <span  class="text-white text-xl font-bold" *ngIf="!isCollapsed">Inventory</span>
+            </div>
+    
+    </div>
+
+    
+        <nav class="space-y-1">
+          <div *ngFor="let item of sidebarItems">
+            
+            <!-- Items without children -->
+            <a 
+              *ngIf="!item.children"
+              [routerLink]="item.route || '/'"
+              routerLinkActive="sidebar-active"
+              [class]="isCollapsed 
+                ? 'flex items-center justify-center py-2 text-slate-300 rounded-lg hover:text-white transition-colors duration-200 group' 
+                : 'flex items-center px-4 py-2 text-slate-300 rounded-lg hover:bg-[#408dfb] hover:text-white transition-colors duration-200 group'"
+              [title]="isCollapsed ? item.label : ''">
+              <mat-icon [class]="isCollapsed 
+                ? 'text-slate-400 group-hover:text-white text-lg' 
+                : 'mr-1 text-slate-400 group-hover:text-white text-lg'" >
+                {{item.icon}}
+              </mat-icon>
+              <span *ngIf="!isCollapsed">{{item.label}}</span>
+            </a>
+
+            <!-- Items with children -->
+            <div *ngIf="item.children" class="space-y-1">
+              <button 
+                (click)="!isCollapsed && toggleExpanded(item)"
+                [class]="isCollapsed 
+                  ? 'w-full flex items-center justify-center pr-2 py-2 text-slate-300 rounded-lg  hover:text-white transition-colors duration-200 group text-lg ' 
+                  : 'w-full flex items-center justify-between px-3 py-2 text-slate-300 rounded-lg hover:bg-[#408dfb] hover:text-white transition-colors duration-200 group'"
+                [title]="isCollapsed ? item.label : ''">
+                
+                <div class="flex items-center">
+                  <mat-icon [class]="isCollapsed 
+                    ? 'text-slate-400 group-hover:text-white text-lg' 
+                    : 'mr-2 text-slate-400 group-hover:text-white text-lg'">
+                    {{item.icon}}
+                  </mat-icon>
+                  <span *ngIf="!isCollapsed">{{item.label}}</span>
+                </div>
+                
+                <mat-icon 
+                  *ngIf="!isCollapsed"
+                  class="text-slate-400 transform transition-transform duration-200 text-lg"
+                  [class.rotate-180]="item.expanded">
+                  keyboard_arrow_down
+                </mat-icon>
+              </button>
+              
+              <!-- Submenu -->
+              <div *ngIf="item.expanded && !isCollapsed" class="ml-6 space-y-1">
+                <a 
+                  *ngFor="let child of item.children"
+                  [routerLink]="child.route || '/'"
+                  routerLinkActive="sidebar-active"
+                  class="flex items-center px-3 py-2 text-slate-400 rounded-lg hover:bg-[#408dfb] hover:text-slate-300 transition-colors duration-200 text-lg">
+                  <mat-icon class="mr-2 text-lg">{{child.icon}}</mat-icon>
+                  <span class="text-sm">{{child.label}}</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="absolute bottom-0 right-0 flex items-center justify-end z-50">
+    <button 
+    (click)="onToggleSidebar()"
+    class="p-2 rounded-lg transition-colors duration-200 bg-white/5">
+
+    <mat-icon *ngIf="isCollapsed" class="text-white">chevron_right</mat-icon>
+    <mat-icon *ngIf="!isCollapsed" class="text-white">menu_open</mat-icon>
+  </button>
+</div>
+  </mat-sidenav>
+
+</mat-sidenav-container>

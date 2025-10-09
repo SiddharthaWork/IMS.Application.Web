@@ -1,0 +1,125 @@
+<div class="flex justify-between items-start mb-4">
+  <div class="w-full flex gap-4">
+    <mat-form-field appearance="fill" [floatLabel]="'always'" class="w-full max-w-md">
+      <mat-label>Search stocks...</mat-label>
+      <input matInput 
+             [(ngModel)]="searchTerm" 
+             (input)="applyFilter()" 
+             placeholder="Search by name, SKU, category, or brand"
+             class="bg-white">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" [floatLabel]="'always'" class="max-w-xs">
+      <mat-label>Stock Level</mat-label>
+      <mat-select [(value)]="stockFilter" (selectionChange)="applyFilter()">
+        <mat-option value="all">All</mat-option>
+        <mat-option value="high">High Stock (10+)</mat-option>
+        <mat-option value="low">Low Stock (1-9)</mat-option>
+        <mat-option value="out">Out of Stock (0)</mat-option>
+      </mat-select>
+      <mat-icon matSuffix>filter_list</mat-icon>
+    </mat-form-field>
+  </div>
+
+<div class="flex gap-2 items-center min-w-[200px]">
+  <button mat-button style="background-color: #408dfb; color: white; width: 200px; flex-direction: row;" class="flex items-center gap-2" (click)="onGetStockInsightsClick()" [disabled]="loading">
+    <span *ngIf="loading" class="flex items-center">
+      <mat-spinner *ngIf="loading" diameter="16" class="mr-1"></mat-spinner>
+      Loading...
+    </span>
+    <mat-icon *ngIf="!loading" class="mr-1">lightbulb</mat-icon>
+    <span *ngIf="!loading">AI Stock Insights</span> 
+  </button>
+
+</div>
+
+</div>
+
+<mat-card>
+    <div class="overflow-x-auto rounded-xl">
+      <table mat-table [dataSource]="filteredStocks" class="w-full mat-elevation-z2 rounded-lg">
+  
+        <!-- Product Name -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Product</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2 font-medium">
+            {{ product.ProductName }}
+          </td>
+        </ng-container>
+
+        <!-- SKU -->
+        <ng-container matColumnDef="sku">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">SKU</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2 text-gray-600">
+            {{ product.SKU }}
+          </td>
+        </ng-container>
+
+        <!-- Unit -->
+        <ng-container matColumnDef="unit">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Unit</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2">
+            {{ product.Unit }}
+          </td>
+        </ng-container>
+
+        <!-- Category -->
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Category</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2">
+            {{ product.CategoryName }}
+          </td>
+        </ng-container>
+
+        <!-- Brand -->
+        <ng-container matColumnDef="brand">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Brand</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2">
+            {{ product.BrandName || '-' }}
+          </td>
+        </ng-container>
+
+        <!-- Stock -->
+        <ng-container matColumnDef="stock">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Stock</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2 text-lg font-semibold text-green-600">
+            {{ product.Stock === null ? 0 : (product.Stock === undefined ? '0' : product.Stock) }}
+          </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Status</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2">
+            <span *ngIf="(product.Stock === null || product.Stock === undefined || product.Stock === 0)" 
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+              <span class="w-2 h-2 bg-red-400 rounded-full mr-1"></span>
+              Out of Stock
+            </span>
+            <span *ngIf="product.Stock > 0" 
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+              <span class="w-2 h-2 bg-green-400 rounded-full mr-1"></span>
+              In Stock
+            </span>
+          </td>
+        </ng-container>
+  
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-center">Actions</th>
+          <td mat-cell *matCellDef="let product" class="px-4 py-2">
+            <button mat-icon-button color="accent" (click)="viewStock(product)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+  
+        <!-- Table Headers & Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background-color: #eff6ff;" class="bg-gradient-to-r from-blue-50 to-indigo-600 text-white"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover:bg-gray-50 border-b border-gray-200"></tr>
+  
+      </table>
+    </div>
+  </mat-card>
+  

@@ -1,0 +1,67 @@
+<div class="overflow-auto">
+  <h2 mat-dialog-title class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+    <mat-icon class="mr-3 text-green-600">trending_up</mat-icon>
+    AI Profit & Loss Insights
+  </h2>
+  
+  <mat-dialog-content class="max-h-[80vh] overflow-y-auto">
+    <div *ngIf="data" class="space-y-6">
+      
+      <!-- Profit Loss Summary -->
+      <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg" *ngIf="data.ProfitLossSummary">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-green-600 mr-2">account_balance</mat-icon>
+          <h3 class="text-lg font-semibold text-green-800">Profit & Loss Overview</h3>
+        </div>
+        <div class="text-green-700" [innerHTML]="data.ProfitLossSummary"></div>
+      </div>
+
+      <!-- Cost vs Revenue Notes -->
+      <div class="bg-orange-50 border-l-4 border-orange-400 p-4 rounded-r-lg" *ngIf="data.CostVsRevenueNotes?.length > 0">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-orange-600 mr-2">warning</mat-icon>
+          <h3 class="text-lg font-semibold text-orange-800">Cost vs Revenue Analysis</h3>
+        </div>
+        <div class="space-y-2">
+          <div *ngFor="let note of data.CostVsRevenueNotes" class="bg-white p-3 rounded-lg border border-orange-200">
+            <div class="font-semibold text-orange-900 mb-1">{{ note.Product }}</div>
+            <div class="text-sm text-orange-700" [innerHTML]="note.Notes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profit Trends -->
+      <div class="bg-purple-50 border-l-4 border-purple-400 p-4 rounded-r-lg" *ngIf="data.ProfitTrends">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-purple-600 mr-2">show_chart</mat-icon>
+          <h3 class="text-lg font-semibold text-purple-800">Profit Trends & Market Analysis</h3>
+        </div>
+        <div class="text-purple-700" [innerHTML]="data.ProfitTrends"></div>
+      </div>
+
+      <!-- AI Recommendations -->
+      <div class="bg-indigo-50 border-l-4 border-indigo-400 p-4 rounded-r-lg" *ngIf="data.Recommendations">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-indigo-600 mr-2">lightbulb</mat-icon>
+          <h3 class="text-lg font-semibold text-indigo-800">AI Recommendations</h3>
+        </div>
+        <div class="text-indigo-700" [innerHTML]="data.Recommendations"></div>
+      </div>
+
+    </div>
+    
+    <div *ngIf="!data" class="text-center py-10">
+      <div class="text-gray-400 mb-4">
+        <mat-icon class="text-6xl">info</mat-icon>
+      </div>
+      <p class="text-gray-500">No profit & loss insights available.</p>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="mt-6 border-t pt-4">
+    <button mat-button (click)="onClose()" class="text-gray-600">
+      <mat-icon class="mr-1">close</mat-icon>
+      Close
+    </button>
+  </mat-dialog-actions>
+</div>

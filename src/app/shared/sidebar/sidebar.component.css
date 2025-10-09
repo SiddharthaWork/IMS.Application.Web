@@ -1,0 +1,13 @@
+::ng-deep .mat-drawer {
+    background-color: #030712 !important; /* Pure black */
+    color: white; /* optional, ensures text is visible */
+  }
+  
+  .sidebar-active {
+    background-color: #408dfb !important;
+    color: white !important;
+  }
+  
+  .sidebar-active mat-icon {
+    color: white !important;              /* Make icon white too */
+  }

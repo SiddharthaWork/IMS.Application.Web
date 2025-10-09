@@ -1,0 +1,82 @@
+<div class="purchase-insights-dialog">
+  <h2 mat-dialog-title class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+    <mat-icon class="mr-3 text-blue-600">analytics</mat-icon>
+    AI Purchase Insights
+  </h2>
+  
+  <mat-dialog-content class="max-h-[80vh] overflow-y-auto">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex flex-col items-center justify-center py-12">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="mt-4 text-gray-600">Analyzing purchase data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+      <div class="flex items-center">
+        <mat-icon class="text-red-500 mr-2">error</mat-icon>
+        <span class="text-red-700">{{ error }}</span>
+      </div>
+    </div>
+
+    <!-- Insights Content -->
+    <div *ngIf="insights && !loading" class="space-y-6">
+      
+      
+      <div class="bg-indigo-50 border-l-4 border-indigo-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-indigo-600 mr-2">lightbulb</mat-icon>
+          <h3 class="text-lg font-semibold text-indigo-800">AI Recommendations</h3>
+        </div>
+        <div class="text-indigo-700 whitespace-pre-line" [innerHTML]="insights.Recommendations"></div>
+      </div>
+      
+      <!-- Top Selling Products -->
+      <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-green-600 mr-2">trending_up</mat-icon>
+          <h3 class="text-lg font-semibold text-green-800">Top Selling Products</h3>
+        </div>
+        <div class="text-green-700 whitespace-pre-line" [innerHTML]="insights.TopSellingProducts"></div>
+      </div>
+
+      <!-- Total Revenue -->
+      <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-blue-600 mr-2">account_balance_wallet</mat-icon>
+          <h3 class="text-lg font-semibold text-blue-800">Total Revenue</h3>
+        </div>
+        <div class="text-blue-700 whitespace-pre-line" [innerHTML]="insights.TotalRevenue"></div>
+      </div>
+
+      <!-- Low Selling Products -->
+      <div class="bg-orange-50 border-l-4 border-orange-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-orange-600 mr-2">trending_down</mat-icon>
+          <h3 class="text-lg font-semibold text-orange-800">Low Selling Products</h3>
+        </div>
+        <div class="text-orange-700 whitespace-pre-line" [innerHTML]="insights.LowSellingProducts"></div>
+      </div>
+
+      <!-- Restock Recommendations -->
+      <div class="bg-purple-50 border-l-4 border-purple-400 p-4 rounded-r-lg">
+        <div class="flex items-center mb-3">
+          <mat-icon class="text-purple-600 mr-2">inventory_2</mat-icon>
+          <h3 class="text-lg font-semibold text-purple-800">Restock Recommendations</h3>
+        </div>
+        <div class="text-purple-700 whitespace-pre-line" [innerHTML]="insights.RestockRecommendations"></div>
+      </div>
+
+    
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="mt-6 border-t pt-4">
+    <button mat-button (click)="onClose()" class="text-gray-600">
+      <mat-icon class="mr-1">close</mat-icon>
+      Close
+    </button>
+
+    
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,99 @@
+<div class="flex justify-between items-center mb-4">   
+  <div>
+  <h2 class="text-2xl font-bold mb-4">🛒 Purchase Orders</h2>
+</div>
+<div>
+  <button mat-raised-button style="background-color: #408dfb; color: white;" (click)="onGetPurchaseInsightsClick()" [disabled]="loading">
+    <span *ngIf="loading" class="flex items-center">
+      <mat-spinner *ngIf="loading" diameter="16" class="mr-1"></mat-spinner>
+      Loading...
+    </span>
+    <mat-icon *ngIf="!loading" class="mr-1">lightbulb</mat-icon>
+    <span *ngIf="!loading" class="ml-2">AI Purchase Insights</span>
+  </button>
+</div>
+</div>
+
+<!-- Search Bar -->
+<div class="flex justify-between items-start mb-4">
+  <mat-form-field appearance="fill" [floatLabel]="'always'" class="w-full max-w-md">
+    <mat-label>Search purchase orders...</mat-label>
+    <input matInput 
+           [(ngModel)]="searchTerm" 
+           (input)="applyFilter()" 
+           placeholder="Search by order ID, supplier, or total"
+           class="bg-white">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <button mat-raised-button style="background-color: #408dfb; color: white;" (click)="openAddPurchaseOrder()">
+    <mat-icon>add</mat-icon> Add Purchase Order
+  </button>
+</div>
+  
+  <mat-card >
+      <div class="overflow-x-auto  rounded-xl">
+        <table mat-table [dataSource]="filteredPurchaseOrders" class="w-full mat-elevation-z2 rounded-lg">
+
+          <!-- Purchase Order ID -->
+          <ng-container matColumnDef="purchaseOrderId">
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Order ID</th>
+            <td mat-cell *matCellDef="let purchaseOrder" class="px-4 py-2 font-medium">
+              {{ purchaseOrder.PurchaseOrderId }}
+            </td>
+          </ng-container>
+
+          <!-- Supplier Name -->
+          <ng-container matColumnDef="supplierName">
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Supplier Name</th>
+            <td mat-cell *matCellDef="let purchaseOrder" class="px-4 py-2">
+              {{ purchaseOrder.SupplierName }}
+            </td>
+          </ng-container>
+
+          <!-- Expected Date -->
+          <ng-container matColumnDef="expectedDate">
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Expected Date</th>
+            <td mat-cell *matCellDef="let purchaseOrder" class="px-4 py-2">
+              {{ purchaseOrder.ExpectedDate | date:'yyyy-MM-dd' }}
+            </td>
+          </ng-container>
+
+          <!-- Status -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Status</th>
+            <td mat-cell *matCellDef="let purchaseOrder" class="px-4 py-2">
+              {{ purchaseOrder.Status }}
+            </td>
+          </ng-container>
+
+          <!-- Grand Total -->
+          <ng-container matColumnDef="grandTotal">
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Grand Total</th>
+            <td mat-cell *matCellDef="let purchaseOrder" class="px-4 py-2">
+              {{ purchaseOrder.GrandTotal }}
+            </td>
+          </ng-container>
+    
+          <!-- Actions -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-center">Actions</th>
+            <td mat-cell *matCellDef="let purchaseOrder" class="px-4 py-2">
+              <button mat-raised-button style="background-color: #408dfb; color: white;" (click)="viewPurchaseOrder(purchaseOrder)">
+                <mat-icon>visibility</mat-icon>
+                View
+              </button>
+
+            </td>
+          </ng-container>
+    
+          <!-- Table Headers & Rows -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background-color: #eff6ff;; 
+          " class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover:bg-gray-50 "></tr>
+    
+        </table>
+      </div>
+    </mat-card>
+  
+  

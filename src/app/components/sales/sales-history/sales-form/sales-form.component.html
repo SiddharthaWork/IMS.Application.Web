@@ -1,0 +1,107 @@
+<form [formGroup]="salesForm" (ngSubmit)="onSubmit()" class="p-8 bg-white rounded-lg shadow-md max-w-full mx-auto flex flex-col gap-8 overflow-y-scroll max-h-[90vh]">
+  <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+    <span class="material-icons">point_of_sale</span> Create Sales Order
+  </h2>
+
+  <div class="bg-white rounded-xl mt-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-semibold flex items-center gap-2">
+         Products
+      </h3>
+      <button mat-stroked-button color="primary" type="button" (click)="addProduct()" class="flex items-center gap-2">
+        <mat-icon>add</mat-icon> Add Product
+      </button>
+    </div>
+    <div formArrayName="product" class="flex flex-col gap-6 max-h-[50vh] overflow-y-auto pr-2">
+      <div *ngFor="let p of productControls.controls; let i = index" [formGroupName]="i" 
+      class="bg-gray-50 border border-gray-200 rounded-lg shadow-sm p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-end relative pb-10">
+        <div class="absolute bottom-2 right-2 z-10">
+          <button mat-mini-fab color="warn" type="button" (click)="removeProduct(i)" class="shadow-md rounded-none">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>  
+          <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Product</mat-label>
+            <input matInput 
+                  formControlName="ProductId"
+                  [matAutocomplete]="productAuto"
+                  placeholder="Search for product...">
+            <mat-autocomplete #productAuto="matAutocomplete" [displayWith]="displayProductName" (optionSelected)="onProductSelected(i, $event.option.value)">
+              <mat-option *ngFor="let product of filteredProducts[i] | async" [value]="product.ProductId">
+                {{ product.Name }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        <div class="w-full relative">
+          <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Quantity Sold</mat-label>
+            <input matInput type="number" formControlName="Quantity" placeholder="Qty">
+          </mat-form-field>
+          
+          <!-- Stock availability display -->
+          <div *ngIf="selectedProducts[i]" class="absolute right-2 text-sm">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="material-icons text-green-600 text-sm">inventory</span>
+              <span class="text-gray-600">Available Stock: </span>
+              <span class="font-semibold" [class]="getAvailableStock(i) === 0 ? 'text-red-600' : getAvailableStock(i) <= 10 ? 'text-yellow-600' : 'text-green-600'">
+                {{ getAvailableStock(i) }} {{ selectedProducts[i].Unit }}
+              </span>
+            </div>
+            
+            <!-- Stock validation error message -->
+            <div *ngIf="getStockValidationError(i)" class="flex items-center gap-1 text-red-600 bg-red-50 p-2 rounded border border-red-200">
+              <span class="material-icons text-sm">error</span>
+              <span class="text-xs font-medium">{{ getStockValidationError(i) }}</span>
+            </div>
+          </div>
+        </div>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Selling Price</mat-label>
+          <input matInput type="number" formControlName="UnitPrice" placeholder="Price">
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="text-xl font-semibold flex ">
+      Customer & Order Details
+   </h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Customer</mat-label>
+      <input matInput 
+             formControlName="CustomerId"
+             [matAutocomplete]="customerAuto"
+             placeholder="Search for customer...">
+      <mat-autocomplete #customerAuto="matAutocomplete" [displayWith]="displayCustomerName" (optionSelected)="onCustomerSelected($event.option.value)">
+        <mat-option *ngFor="let customer of filteredCustomers | async" [value]="customer.CustomerId">
+          {{ customer.FirstName }} {{ customer.LastName }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <!-- <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Insert Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="InsertDate" placeholder="Choose a date">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field> -->
+
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Payment Method</mat-label>
+      <mat-select formControlName="PaymentMethod">
+        <mat-option value="Cash">Cash</mat-option>
+        <mat-option value="Card">Card</mat-option>
+        <mat-option value="Online">Online</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="flex justify-end mt-6">
+    <button mat-raised-button color="primary" type="submit" [disabled]="!isFormValidWithStock()">
+      Submit
+    </button>
+    
+
+  </div>
+</form>

@@ -1,0 +1,93 @@
+<div class="flex justify-between items-center mb-4">   
+  <h2 class="text-2xl font-bold mb-4">📊 Sales Orders</h2>
+</div>
+
+<!-- Search Bar -->
+<div class="flex justify-between items-start mb-4">
+  <mat-form-field appearance="fill" [floatLabel]="'always'" class="w-full max-w-md">
+    <mat-label>Search sales orders...</mat-label>
+    <input matInput 
+           [(ngModel)]="searchTerm" 
+           (input)="applyFilter()" 
+           placeholder="Search by order ID, customer, payment, or total"
+           class="bg-white">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <button mat-button style="background-color: #408dfb; color: white;" (click)="openDialog()">
+    <mat-icon>add</mat-icon>
+    Add Sales Order</button>
+</div>
+
+<mat-card >
+    <div class="overflow-x-auto  rounded-xl">
+      <table mat-table [dataSource]="filteredSalesOrders" class="w-full mat-elevation-z2 rounded-lg">
+  
+        <!-- Sales Order ID -->
+        <ng-container matColumnDef="orderId">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Order ID</th>
+          <td mat-cell *matCellDef="let sale" class="px-4 py-2 font-medium">
+            {{ sale.SalesOrderId }}
+          </td>
+        </ng-container>
+  
+        <!-- Customer Name -->
+        <ng-container matColumnDef="customerName">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Customer Name</th>
+          <td mat-cell *matCellDef="let sale" class="px-4 py-2 ">
+            {{ sale.CustomerName }}
+          </td>
+        </ng-container>
+
+        <!-- Insert Date -->
+        <ng-container matColumnDef="insertDate">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Order Date</th>
+          <td mat-cell *matCellDef="let sale" class="px-4 py-2 ">
+            {{ sale.InsertDate | date:'short' }}
+          </td>
+        </ng-container>
+  
+        <!-- Payment Method -->
+        <ng-container matColumnDef="paymentMethod" class="mx-auto">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left min-w-24">Payment Method</th>
+          <td mat-cell *matCellDef="let sale" class="px-4 py-2">
+            <span class="px-2 py-1 rounded-full text-md font-medium min-w-24 inline-block text-center"
+            [ngClass]="{
+              'bg-green-100 text-green-800': sale.PaymentMethod === 'Cash',
+              'bg-blue-100 text-blue-800': sale.PaymentMethod === 'Card',
+              'bg-purple-100 text-purple-800': sale.PaymentMethod === 'Online',
+              'bg-gray-100 text-gray-800': sale.PaymentMethod !== 'Cash' && sale.PaymentMethod !== 'Card' && sale.PaymentMethod !== 'Online'
+            }">
+        {{ sale.PaymentMethod }}
+      </span>
+          </td>
+        </ng-container>
+  
+        <!-- Grand Total -->
+        <ng-container matColumnDef="grandTotal">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-left">Grand Total</th>
+          <td mat-cell *matCellDef="let sale" class="px-4 py-2 font-semibold text-green-600">
+            NPR {{ sale.GrandTotal | number:'1.2-2' }}
+          </td>
+        </ng-container>
+  
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="px-4 py-2 text-center">Actions</th>
+          <td mat-cell *matCellDef="let sale" class="px-4 py-2">
+            <button mat-button color="primary" style="color: #408dfb;" (click)="viewSalesInvoice(sale)">
+              <mat-icon>receipt</mat-icon>
+              View Invoice
+            </button>
+          </td>
+        </ng-container>
+  
+        <!-- Table Headers & Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background-color: #eff6ff;; 
+        " class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover:bg-gray-50 "></tr>
+  
+      </table>
+    </div>
+  </mat-card>
+

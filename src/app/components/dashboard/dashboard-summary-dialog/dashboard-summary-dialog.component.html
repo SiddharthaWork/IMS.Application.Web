@@ -1,0 +1,142 @@
+<div class="max-w-5xl w-full p-2">
+  <div class="flex items-center gap-2 mb-2 pl-6">
+      <mat-icon class="text-blue-600 mr-2">lightbulb</mat-icon>
+      <h2 class="text-2xl font-bold text-gray-800 m-0">AI Business Analytics</h2>
+  </div>
+  
+  <mat-dialog-content class="">
+    <div *ngIf="isLoading" class="text-center py-10">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 mx-auto mb-4" style="border-color: #3B82F6;"></div>
+      <p class="text-gray-600">Analyzing business data...</p>
+    </div>
+    
+    <div *ngIf="!isLoading && summaryData" class="w-full">
+      <mat-tab-group class="w-full" animationDuration="300ms">
+
+        <mat-tab label="Business Insights">
+                  
+                  <div class="max-h-[500px] overflow-y-auto p-4 space-y-4">
+                    <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                      <h3 class="flex items-center gap-2 text-lg font-semibold text-green-800 mb-3 m-0">
+                        <mat-icon class="text-green-600">show_chart</mat-icon>
+                        <span>Sales Trend</span>
+                      </h3>
+                      <div class="text-green-700">{{ summaryData.BusinessInsights?.SalesTrend }}</div>
+                    </div>
+        
+                    <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                      <h3 class="flex items-center gap-2 text-lg font-semibold text-orange-800 mb-3 m-0">
+                        <mat-icon class="text-orange-600">inventory_2</mat-icon>
+                        <span>Restocking Recommendations</span>
+                      </h3>
+                      <div class="text-orange-700">{{ summaryData.BusinessInsights?.RestockingRecommendations }}</div>
+                    </div>
+        
+                    <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                      <h3 class="flex items-center gap-2 text-lg font-semibold text-blue-800 mb-3 m-0">
+                        <mat-icon class="text-blue-600">psychology</mat-icon>
+                        <span>Customer Insights</span>
+                      </h3>
+                      <div class="text-blue-700">{{ summaryData.BusinessInsights?.CustomerInsights }}</div>
+                    </div>
+        
+                    <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                      <h3 class="flex items-center gap-2 text-lg font-semibold text-purple-800 mb-3 m-0">
+                        <mat-icon class="text-purple-600">analytics</mat-icon>
+                        <span>Profitability Analysis</span>
+                      </h3>
+                      <div class="text-purple-700">{{ summaryData.BusinessInsights?.ProfitabilityAnalysis }}</div>
+                    </div>
+        
+                    <div class="p-4 bg-red-50 rounded-lg border-l-4 border-red-400">
+                      <h3 class="flex items-center gap-2 text-lg font-semibold text-red-800 mb-3 m-0">
+                        <mat-icon class="text-red-600">warning</mat-icon>
+                        <span>Key Risks</span>
+                      </h3>
+                      <div class="text-red-700">{{ summaryData.BusinessInsights?.KeyRisks }}</div>
+                    </div>
+        
+                    <div class="p-4 bg-teal-50 rounded-lg border-l-4 border-teal-400">
+                      <h3 class="flex items-center gap-2 text-lg font-semibold text-teal-800 mb-3 m-0">
+                        <mat-icon class="text-teal-600">assignment</mat-icon>
+                        <span>Action Plan</span>
+                      </h3>
+                      <div class="text-teal-700">
+                        <ul class="list-disc list-inside space-y-2" *ngIf="summaryData.BusinessInsights?.ActionPlan">
+                          <li *ngFor="let action of summaryData.BusinessInsights.ActionPlan" class="text-sm">
+                            {{ action }}
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </mat-tab>
+        
+        
+        <mat-tab label="Dashboard Summary">
+          
+          <div class="max-h-[500px] overflow-y-auto p-4 space-y-4">
+            <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+              <h3 class="flex items-center gap-2 text-lg font-semibold text-green-800 mb-3 m-0">
+                <mat-icon class="text-green-600">attach_money</mat-icon>
+                <span>Total Sales</span>
+              </h3>
+              <div class="text-green-700" [innerHTML]="summaryData.DashboardSummary?.TotalSales"></div>
+            </div>
+
+            <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+              <h3 class="flex items-center gap-2 text-lg font-semibold text-blue-800 mb-3 m-0">
+                <mat-icon class="text-blue-600">people</mat-icon>
+                <span>Total Customers</span>
+              </h3>
+              <div class="text-blue-700" [innerHTML]="summaryData.DashboardSummary?.TotalCustomers"></div>
+            </div>
+
+            <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+              <h3 class="flex items-center gap-2 text-lg font-semibold text-purple-800 mb-3 m-0">
+                <mat-icon class="text-purple-600">inventory</mat-icon>
+                <span>Total Stock</span>
+              </h3>
+              <div class="text-purple-700" [innerHTML]="summaryData.DashboardSummary?.TotalStock"></div>
+            </div>
+
+            <div class="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+              <h3 class="flex items-center gap-2 text-lg font-semibold text-yellow-800 mb-3 m-0">
+                <mat-icon class="text-yellow-600">star</mat-icon>
+                <span>Top Products</span>
+              </h3>
+              <div class="text-yellow-700" [innerHTML]="summaryData.DashboardSummary?.TopProducts"></div>
+            </div>
+
+            <div class="p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-400">
+              <h3 class="flex items-center gap-2 text-lg font-semibold text-indigo-800 mb-3 m-0">
+                <mat-icon class="text-indigo-600">trending_up</mat-icon>
+                <span>Overall Profit/Loss</span>
+              </h3>
+              <div class="text-indigo-700" [innerHTML]="summaryData.DashboardSummary?.OverallProfitLoss"></div>
+            </div>
+          </div>
+        </mat-tab>
+
+
+      </mat-tab-group>
+    </div>
+    
+    <div *ngIf="!isLoading && !summaryData" class="text-center py-10">
+      <div class="text-gray-400 mb-4">
+        <mat-icon class="text-6xl">info</mat-icon>
+      </div>
+      <p class="text-gray-500">No analytics data available.</p>
+    </div>
+  </mat-dialog-content>
+  <div class="w-full flex justify-end">
+  <mat-dialog-actions class="p-6 border-t border-gray-200">
+    <button mat-button 
+            class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-200"
+            (click)="closeDialog()">
+      <mat-icon class="mr-1">close</mat-icon>
+      Close
+    </button>
+  </mat-dialog-actions>
+</div>
+</div>

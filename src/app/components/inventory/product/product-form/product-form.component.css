@@ -1,0 +1,13 @@
+/* your-component.component.css */
+mat-form-field.no-underline .mat-form-field-outline {
+    display: none;
+  }
+  
+  mat-form-field.no-underline .mat-form-field-ripple {
+    display: none;
+  }
+  
+  mat-form-field.no-underline .mat-form-field-label {
+    color: #374151; /* Tailwind gray-700 */
+  }
+  
